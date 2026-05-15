@@ -1,0 +1,33 @@
+IMÁGENES QUE NECESITA LA WEB DE LOFT
+=====================================
+
+Coloca aquí las fotos reales en estos nombres exactos:
+
+HERO
+  hero-bg.jpg         → Foto principal del hero (burger o ambiente, landscape)
+
+BURGERS (recomendado: 800×600px o más, formato 4:3)
+  peludo.jpg          → Foto hamburguesa Peludo
+  flama.jpg           → Foto hamburguesa Flama
+  pampa.jpg           → Foto hamburguesa Pampa
+  lola.jpg            → Foto hamburguesa Lola
+  loft-burger.jpg     → Foto hamburguesa Loft (la signature, que se vea premium)
+
+GALERÍA (recomendado: cuadradas o 4:3, mínimo 800px)
+  gallery-1.jpg
+  gallery-2.jpg
+  gallery-3.jpg
+  gallery-4.jpg
+  gallery-5.jpg
+
+REDES SOCIALES
+  og-image.jpg        → Imagen para compartir en redes (1200×630px)
+
+LOGO
+  Guardá el logo en /assets/logo.png o /assets/logo.svg
+  Si querés reemplazar el texto "LOFT" del navbar por el logo,
+  editá el index.html buscando class="navbar__logo" y reemplazá
+  el texto por: <img src="assets/logo.png" alt="LOFT" height="36">
+
+NOTA: Si no hay foto disponible para un producto, la web muestra
+un fondo con gradiente de marca. Se ve bien igual.

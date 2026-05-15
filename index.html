@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LOFT Hamburguesería — Ituzaingó. Las burgers que tenés que probar. Pedí por WhatsApp.">
+  <meta property="og:title" content="LOFT — Hamburguesería">
+  <meta property="og:description" content="No es una burger más. El verdadero nivel de hamburguesas.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#161618">
+  <title>LOFT — Hamburguesería Ituzaingó</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23161618'/%3E%3Ctext y='.9em' font-size='72' font-family='serif' font-weight='900' fill='%23da61a4' x='8'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- ░░ LOADER ░░ -->
+<div id="loader" class="loader">
+  <div class="loader__inner">
+    <img src="images/logo.png" alt="LOFT" class="loader__logo-img">
+    <div class="loader__track"><div class="loader__bar"></div></div>
+  </div>
+</div>
+
+<!-- ░░ WHATSAPP FLOTANTE ░░ -->
+<a href="https://wa.me/5491138935698?text=Hola%20LOFT%20%F0%9F%91%8B%20quiero%20hacer%20un%20pedido"
+   class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Pedir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>Contacto</span>
+</a>
+
+<!-- ░░ OVERLAY CARRITO ░░ -->
+<div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+
+<!-- ░░ DRAWER CARRITO ░░ -->
+<aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de pedidos" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <div class="cart-drawer__title-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <h2 class="cart-drawer__title">Tu pedido</h2>
+    </div>
+    <button id="cartClose" class="cart-drawer__close" aria-label="Cerrar carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="cart-drawer__body" id="cartBody">
+    <!-- Renderizado por JS -->
+  </div>
+
+  <div class="cart-drawer__foot" id="cartFoot">
+    <!-- Renderizado por JS -->
+  </div>
+</aside>
+
+<!-- ░░ NAVBAR ░░ -->
+<header id="navbar" class="navbar">
+  <div class="navbar__wrap">
+    <a href="#home" class="navbar__logo">
+      <img src="images/logo.png" alt="LOFT" class="navbar__logo-img">
+    </a>
+    <div class="navbar__right">
+      <!-- Botón carrito -->
+      <button id="cartToggle" class="navbar__cart" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge" aria-label="0 productos">0</span>
+      </button>
+      <!-- Burger mobile -->
+      <button class="navbar__burger" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__nav" id="navMenu" role="navigation">
+      <a href="#menu" class="navbar__link">Menú</a>
+      <a href="#galeria" class="navbar__link">Galería</a>
+      <a href="#ubicacion" class="navbar__link">Ubicación</a>
+      <a href="https://wa.me/5491138935698?text=Hola%20LOFT%20%F0%9F%91%8B%20quiero%20hacer%20un%20pedido"
+         class="navbar__cta" target="_blank" rel="noopener">Pedir ahora</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ░░ HERO ░░ -->
+  <section id="home" class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal-up">Hamburguesería · Ituzaingó</p>
+      <h1 class="hero__title">
+        <span class="hero__line reveal-up" style="--d:0.1s">No es una</span>
+        <span class="hero__line hero__line--accent reveal-up" style="--d:0.25s">burger más.</span>
+      </h1>
+      <p class="hero__sub reveal-up" style="--d:0.4s">El verdadero nivel de hamburguesas.<br>Mucho sabor. Cero aburrimiento.</p>
+      <div class="hero__actions reveal-up" style="--d:0.55s">
+        <a href="#menu" class="btn btn--outline">Ver menú</a>
+        <button class="btn btn--wa" onclick="document.getElementById('cartToggle').click(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          Armar mi pedido
+        </button>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ░░ INFOBAR ░░ -->
+  <div class="infobar">
+    <div class="infobar__wrap">
+      <div class="infobar__item"><span class="infobar__dot"></span>Ituzaingó, Buenos Aires</div>
+      <div class="infobar__sep" aria-hidden="true"></div>
+      <div class="infobar__item"><span class="infobar__dot"></span>Pedidos por WhatsApp</div>
+      <div class="infobar__sep" aria-hidden="true"></div>
+      <div class="infobar__item"><span class="infobar__dot infobar__dot--pulse"></span>Respuesta inmediata</div>
+    </div>
+  </div>
+
+  <!-- ░░ STATEMENT ░░ -->
+  <section class="statement">
+    <div class="statement__wrap">
+      <div class="statement__left">
+        <p class="eyebrow reveal-up">Nuestra filosofía</p>
+        <h2 class="statement__title reveal-up" style="--d:0.1s">Las burgers<br>que <em>tenés que</em><br>probar.</h2>
+      </div>
+      <div class="statement__right reveal-up" style="--d:0.2s">
+        <p>En LOFT creemos que una buena hamburguesa no es solo comida. Es una experiencia. Ingredientes seleccionados, preparación cuidadosa, sabor que no se olvida.</p>
+        <a href="#menu" class="btn btn--outline btn--sm">Explorar menú</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ MENÚ ░░ -->
+  <section id="menu" class="menu-sec">
+    <div class="menu-sec__header">
+      <p class="eyebrow reveal-up">Nuestro menú</p>
+      <h2 class="sec-title reveal-up" style="--d:0.1s">Pedí rápido.<br>Comé mejor.</h2>
+      <p class="sec-sub reveal-up" style="--d:0.2s">Todas las hamburguesas incluyen papas fritas.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- PELUDO -->
+      <article class="card reveal-up" style="--d:0s"
+               data-id="peludo" data-name="Peludo" data-price="14000">
+        <div class="card__img-wrap">
+          <div class="card__img" style="--grad:linear-gradient(135deg,#0d2a2e 0%,#2b5e68 55%,#1a3c42 100%)">
+            <img src="images/Peludo.jpg" alt="Hamburguesa Peludo" loading="lazy">
+            <div class="card__img-text">PELUDO</div>
+          </div>
+          <span class="card__tag">Classic</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">Peludo</h3>
+          <p class="card__desc">Pan de papa estilo americano, medallón 110 gr, cheddar y papas fritas.</p>
+          <div class="card__footer">
+            <span class="card__price">$14.000</span>
+            <button class="card__btn js-add-cart" aria-label="Agregar Peludo al carrito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- FLAMA -->
+      <article class="card reveal-up" style="--d:0.07s"
+               data-id="flama" data-name="Flama" data-price="16000">
+        <div class="card__img-wrap">
+          <div class="card__img" style="--grad:linear-gradient(135deg,#2d0f20 0%,#da61a4 55%,#a8457a 100%)">
+            <img src="images/flama.jpg" alt="Hamburguesa Flama" loading="lazy">
+            <div class="card__img-text">FLAMA</div>
+          </div>
+          <span class="card__tag card__tag--hot">Hot</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">Flama</h3>
+          <p class="card__desc">Pan de papa, medallón 110 gr, cheddar, cebolla brunoise, ketchup, mostaza y papas fritas.</p>
+          <div class="card__footer">
+            <span class="card__price">$16.000</span>
+            <button class="card__btn js-add-cart" aria-label="Agregar Flama al carrito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PAMPA -->
+      <article class="card reveal-up" style="--d:0.14s"
+               data-id="pampa" data-name="Pampa" data-price="">
+        <div class="card__img-wrap">
+          <div class="card__img" style="--grad:linear-gradient(135deg,#2a1f00 0%,#e7c236 55%,#b99a2a 100%)">
+            <img src="images/pampa.jpg" alt="Hamburguesa Pampa" loading="lazy">
+            <div class="card__img-text">PAMPA</div>
+          </div>
+          <span class="card__tag card__tag--special">Especial</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">Pampa</h3>
+          <p class="card__desc">Pan de papa, medallón 110 gr, provoleta asada, morrón y cebolla asados, mayonesa de morrón y papas fritas.</p>
+          <div class="card__footer">
+            <span class="card__price card__price--consult">Consultá</span>
+            <button class="card__btn js-add-cart" aria-label="Agregar Pampa al carrito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOLA -->
+      <article class="card reveal-up" style="--d:0.21s"
+               data-id="lola" data-name="Lola" data-price="17000">
+        <div class="card__img-wrap">
+          <div class="card__img" style="--grad:linear-gradient(135deg,#071a1e 0%,#2b5e68 40%,#b2dadb 100%)">
+            <img src="images/Lola.jpg" alt="Hamburguesa Lola" loading="lazy">
+            <div class="card__img-text">LOLA</div>
+          </div>
+          <span class="card__tag">Fresh</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">Lola</h3>
+          <p class="card__desc">Pan de semillas, medallón 110 gr, cheddar, lechuga, tomate, cebolla, salsa Tasty y papas fritas.</p>
+          <div class="card__footer">
+            <span class="card__price">$17.000</span>
+            <button class="card__btn js-add-cart" aria-label="Agregar Lola al carrito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOFT — SIGNATURE -->
+      <article class="card card--featured reveal-up" style="--d:0.28s"
+               data-id="loft" data-name="Loft" data-price="18000">
+        <div class="card__badge">La firma</div>
+        <div class="card__img-wrap">
+          <div class="card__img" style="--grad:linear-gradient(135deg,#1e0613 0%,#da61a4 35%,#e7c236 100%)">
+            <img src="images/loft-burger.jpg" alt="Hamburguesa Loft" loading="lazy">
+            <div class="card__img-text">LOFT</div>
+          </div>
+          <span class="card__tag card__tag--signature">Signature</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">Loft</h3>
+          <p class="card__desc">Pan de papa, medallón 110 gr, cheddar, bacon, bastones de muzzarella, barbacoa (dulce o picante) y papas fritas.</p>
+          <div class="card__footer">
+            <span class="card__price">$18.000</span>
+            <button class="card__btn card__btn--featured js-add-cart" aria-label="Agregar Loft al carrito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ░░ CTA INTERMEDIO ░░ -->
+  <section class="mid-cta">
+    <div class="mid-cta__wrap">
+      <h2 class="mid-cta__title reveal-up">¿Ya elegiste<br>cuál querés?</h2>
+      <p class="mid-cta__sub reveal-up" style="--d:0.1s">Sumá lo que querés y enviá tu pedido en un toque.</p>
+      <button class="btn btn--wa btn--lg reveal-up" style="--d:0.2s" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Ver mi carrito
+      </button>
+    </div>
+  </section>
+
+  <!-- ░░ GALERÍA ░░ -->
+  <section id="galeria" class="gallery">
+    <div class="gallery__header">
+      <p class="eyebrow reveal-up">Galería</p>
+      <h2 class="sec-title reveal-up" style="--d:0.1s">Hambre visual<br>garantizada.</h2>
+    </div>
+    <div class="gallery__grid">
+      <div class="gal-item gal-item--tall reveal-up" style="--d:0s;--gc:linear-gradient(160deg,#2b5e68,#161618)">
+        <img src="images/gallery-1.jpg" alt="LOFT burger" loading="lazy">
+        <div class="gal-item__over"><span>LOFT</span></div>
+      </div>
+      <div class="gal-item reveal-up" style="--d:0.08s;--gc:linear-gradient(160deg,#da61a4,#2b1a32)">
+        <img src="images/gallery-2.jpg" alt="LOFT burger" loading="lazy">
+        <div class="gal-item__over"><span>Sabor</span></div>
+      </div>
+      <div class="gal-item reveal-up" style="--d:0.16s;--gc:linear-gradient(160deg,#e7c236,#3a2d00)">
+        <img src="images/gallery-3.jpg" alt="LOFT burger" loading="lazy">
+        <div class="gal-item__over"><span>Calidad</span></div>
+      </div>
+      <div class="gal-item reveal-up" style="--d:0.12s;--gc:linear-gradient(160deg,#b2dadb,#0d2c33)">
+        <img src="images/gallery-4.jpg" alt="LOFT burger" loading="lazy">
+        <div class="gal-item__over"><span>Premium</span></div>
+      </div>
+      <div class="gal-item gal-item--wide reveal-up" style="--d:0.2s;--gc:linear-gradient(160deg,#da61a4,#e7c236)">
+        <img src="images/gallery-5.jpg" alt="LOFT burger" loading="lazy">
+        <div class="gal-item__over"><span>Experience</span></div>
+      </div>
+    </div>
+    <div class="gallery__cta reveal-up" style="--d:0.25s">
+      <a href="https://www.instagram.com/loftituzaingo" target="_blank" rel="noopener" class="btn btn--outline">
+        Ver más en Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ░░ INSTAGRAM ░░ -->
+  <section class="ig-sec">
+    <div class="ig-sec__wrap">
+      <div class="ig-sec__text">
+        <p class="eyebrow reveal-up">Seguinos</p>
+        <h2 class="sec-title reveal-up" style="--d:0.1s">@loftituzaingo</h2>
+        <p class="sec-sub reveal-up" style="--d:0.2s">Mirá lo que se está cocinando.<br>Seguinos en Instagram.</p>
+        <a href="https://www.instagram.com/loftituzaingo" target="_blank" rel="noopener"
+           class="btn btn--ig reveal-up" style="--d:0.3s">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Ir al Instagram
+        </a>
+      </div>
+      <div class="ig-sec__mock reveal-up" style="--d:0.15s" aria-hidden="true">
+        <div class="ig-mock">
+          <div class="ig-mock__top">
+            <div class="ig-mock__av">
+              <img src="images/logo.png" alt="LOFT">
+            </div>
+            <div class="ig-mock__info">
+              <strong>loftituzaingo</strong>
+              <span>Hamburguesería · Ituzaingó</span>
+            </div>
+          </div>
+          <div class="ig-mock__grid">
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#2b5e68,#161618)"></div>
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#da61a4,#2b1a32)"></div>
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#e7c236,#3a2d00)"></div>
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#b2dadb,#0d2c33)"></div>
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#da61a4,#e7c236)"></div>
+            <div class="ig-mock__post" style="background:linear-gradient(135deg,#2b5e68,#b2dadb)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ UBICACIÓN ░░ -->
+  <section id="ubicacion" class="location">
+    <div class="location__header">
+      <p class="eyebrow reveal-up">Dónde estamos</p>
+      <h2 class="sec-title reveal-up" style="--d:0.1s">Encontranos<br>en Ituzaingó.</h2>
+    </div>
+    <div class="location__body">
+      <div class="location__info reveal-up" style="--d:0s">
+        <div class="loc-card">
+          <div class="loc-card__icon">📍</div>
+          <div>
+            <h3>Dirección</h3>
+            <p>Gral. José Rondeau 48<br>B1714PTB Ituzaingó<br>Prov. de Buenos Aires</p>
+          </div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-card__icon">💬</div>
+          <div>
+            <h3>Pedidos por WhatsApp</h3>
+            <p>+54 9 11 3893-5698</p>
+            <a href="https://wa.me/5491138935698?text=Hola%20LOFT%20%F0%9F%91%8B%20quiero%20hacer%20un%20pedido"
+               class="btn btn--wa btn--sm" target="_blank" rel="noopener">Escribir ahora</a>
+          </div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-card__icon">📸</div>
+          <div>
+            <h3>Instagram</h3>
+            <p>@loftituzaingo</p>
+            <a href="https://www.instagram.com/loftituzaingo" target="_blank" rel="noopener"
+               class="btn btn--outline btn--sm">Seguir</a>
+          </div>
+        </div>
+      </div>
+      <div class="location__map reveal-up" style="--d:0.15s">
+        <iframe
+          src="https://maps.google.com/maps?q=Gral+José+Rondeau+48,+Ituzaingó,+Buenos+Aires,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Ubicación LOFT Hamburguesería">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CTA FINAL ░░ -->
+  <section class="final-cta">
+    <div class="final-cta__wrap">
+      <h2 class="final-cta__title reveal-up">Pedí rápido.<br><span>Comé mejor.</span></h2>
+      <p class="final-cta__sub reveal-up" style="--d:0.1s">Las burgers que tenés que probar, a un mensaje de distancia.</p>
+      <button class="btn btn--wa btn--lg reveal-up" style="--d:0.2s" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Ver mi carrito
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="footer__wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <img src="images/logo.png" alt="LOFT" class="footer__logo-img">
+        </div>
+        <p class="footer__tag">No es una burger más.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#menu">Menú</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://www.instagram.com/loftituzaingo" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/loftituzaingo" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/5491138935698" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 LOFT Hamburguesería · Ituzaingó, Buenos Aires</p>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>
